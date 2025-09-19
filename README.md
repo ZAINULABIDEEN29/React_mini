@@ -1,69 +1,73 @@
-# React + TypeScript + Vite
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+# Mini Project: User Cards App
 
-Currently, two official plugins are available:
+## Overview
+This is a modern React + TypeScript web application for managing and displaying user cards. It features searching, sorting, and favoriting users, with a clean UI powered by Tailwind CSS and Vite for fast development.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Features
+- Display user cards with avatar, name, email, and role
+- Search users by name or role
+- Sort users by name (A-Z, Z-A) or role
+- Add new users dynamically
+- Mark users as favorites for quick access
+- Responsive and visually appealing design
 
-## Expanding the ESLint configuration
+## Tech Stack
+- [React](https://react.dev/) (v19)
+- [TypeScript](https://www.typescriptlang.org/)
+- [Vite](https://vitejs.dev/) (build tool)
+- [Tailwind CSS](https://tailwindcss.com/) (styling)
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Getting Started
+1. **Install dependencies:**
+	```sh
+	npm install
+	```
+2. **Start development server:**
+	```sh
+	npm run dev
+	```
+3. **Build for production:**
+	```sh
+	npm run build
+	```
+4. **Preview production build:**
+	```sh
+	npm run preview
+	```
 
-```js
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## Folder Structure
 
-      // Remove tseslint.configs.recommended and replace with this
-      ...tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      ...tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      ...tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```
+├── public/                # Static assets
+│   └── vite.svg
+├── src/                   # Source code
+│   ├── App.tsx            # Main app component
+│   ├── main.tsx           # Entry point
+│   ├── index.css          # Tailwind CSS imports
+│   ├── assets/            # (for images, etc.)
+│   ├── components/        # Reusable UI components
+│   │   ├── Button.tsx
+│   │   ├── Dropdown.tsx
+│   │   ├── SearchBar.tsx
+│   │   └── UserCard.tsx
+│   ├── data/              # User data
+│   │   └── users.ts
+│   ├── Pages/             # Page components
+│   │   └── Home.tsx
+├── index.html             # Main HTML file
+├── package.json           # Project metadata & scripts
+├── vite.config.ts         # Vite configuration
+├── tsconfig*.json         # TypeScript configs
+├── eslint.config.js       # ESLint config
+└── README.md              # Project documentation
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Usage
+Open the app in your browser. Use the search bar to filter users, the dropdown to sort, and the button to add new users. Click "Add to Favourites" to mark users for quick access.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Contributing
+Feel free to fork this repo and submit pull requests for improvements or new features!
 
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+## License
+This project is for educational/demo purposes.
